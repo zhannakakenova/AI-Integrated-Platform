@@ -1,0 +1,30 @@
+services:
+  backend:
+    build:
+      context: .
+    ports:
+      - "8000:8000"
+    environment:
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      COMMENT_API_TOKEN: ${COMMENT_API_TOKEN:-}
+      DATABASE_PATH: /app/.data/comments.sqlite3
+    volumes:
+      - comments_data:/app/.data
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    environment:
+      BACKEND_URL: http://backend:8000
+      COMMENT_API_TOKEN: ${COMMENT_API_TOKEN:-}
+    ports:
+      - "8501:8501"
+
+volumes:
+  comments_data:
