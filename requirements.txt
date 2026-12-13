@@ -1,0 +1,25 @@
+fastapi==0.135.1
+pydantic==2.14.4
+uvicorn==0.52.0
+streamlit==1.67.0
+httpx==0.28.1
+httpx2==2.16.2
+python-dotenv==1.2.4
+google-genai==3.6.1
+langchain==1.5.2
+langchain-core==1.8.4
+langchain-google-genai==4.5.2
+numpy==2.4.6
+pandas==3.1.1
+scipy==1.17.1
+scikit-learn==1.7.2
+xgboost==3.2.0; sys_platform != "linux" or platform_machine != "x86_64"
+xgboost-cpu==3.2.0; sys_platform == "linux" and platform_machine == "x86_64"
+joblib==1.5.3
+threadpoolctl==3.8.0
+plotly==6.5.2
+pillow==13.0.0
+python-multipart==0.0.34
+chromadb==1.5.9
+pypdf==6.9.1
+langchain-text-splitters==1.1.3
